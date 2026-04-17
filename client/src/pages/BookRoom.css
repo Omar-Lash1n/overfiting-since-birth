@@ -1,0 +1,123 @@
+/* BookRoom.css */
+
+.book-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(197, 160, 89, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  max-width: 680px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.book-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.book-input {
+  width: 100%;
+  padding: 16px;
+  background: rgba(0, 13, 31, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.book-input:focus {
+  outline: none;
+  border-color: #C5A059;
+  background: rgba(197, 160, 89, 0.05);
+}
+
+/* ── Time Slots Grid ── */
+.timeslot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.timeslot-chip {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timeslot-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.timeslot-chip.selected {
+  background: rgba(197, 160, 89, 0.15);
+  border-color: #C5A059;
+  color: #C5A059;
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.1);
+}
+
+/* ── Status Messages ── */
+.conflict-msg {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.success-msg {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #C5A059, #a8863d);
+  color: #001229;
+  border: none;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(197, 160, 89, 0.25);
+  transition: all 0.2s;
+  margin-top: 12px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 30px rgba(197, 160, 89, 0.35);
+  transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

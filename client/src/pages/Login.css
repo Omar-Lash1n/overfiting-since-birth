@@ -1,0 +1,400 @@
+/* ================================================================
+   Login Page — AASTMT Elite Design (Navy #002147 / Gold #C5A059)
+   ================================================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(25px, -18px) scale(1.04); }
+  66% { transform: translate(-12px, 12px) scale(0.97); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseWarn {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+}
+
+/* ── Page ──────────────────────────────────────────────────────── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #001229 0%, #002147 35%, #001a3a 70%, #000d1f 100%);
+  padding: 24px;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: floatOrb 14s ease-in-out infinite;
+}
+
+.login-page .orb--gold {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.14), transparent 70%);
+  top: -8%;
+  left: -5%;
+}
+
+.login-page .orb--blue {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(0, 80, 180, 0.1), transparent 70%);
+  bottom: -10%;
+  right: -4%;
+  animation-delay: -5s;
+}
+
+/* ── Card ──────────────────────────────────────────────────────── */
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px) saturate(1.4);
+  -webkit-backdrop-filter: blur(40px) saturate(1.4);
+  border: 1px solid rgba(197, 160, 89, 0.12);
+  border-radius: 28px;
+  padding: 48px 44px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(197, 160, 89, 0.08) inset;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C5A059, transparent);
+  border-radius: 2px;
+}
+
+@media (max-width: 500px) {
+  .login-card {
+    padding: 36px 24px;
+    border-radius: 20px;
+  }
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.login-logo-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(197, 160, 89, 0.04));
+  border: 1px solid rgba(197, 160, 89, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-shadow: 0 8px 32px rgba(197, 160, 89, 0.1);
+}
+
+.login-logo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.login-title .gold {
+  background: linear-gradient(135deg, #C5A059, #e0c87a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-subtitle {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+}
+
+/* ── Form ──────────────────────────────────────────────────────── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Floating input — reuse register pattern */
+.login-floating {
+  position: relative;
+}
+
+.login-floating .l-input {
+  width: 100%;
+  padding: 18px 16px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  box-sizing: border-box;
+}
+
+.login-floating .l-input::placeholder { color: transparent; }
+
+.login-floating .l-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-floating .l-input:focus ~ .l-label,
+.login-floating .l-input:not(:placeholder-shown) ~ .l-label {
+  top: 10px;
+  transform: translateY(0) scale(0.78);
+  color: #C5A059;
+  font-weight: 600;
+}
+
+.login-floating .l-input:focus {
+  border-color: rgba(197, 160, 89, 0.5);
+  background: rgba(197, 160, 89, 0.04);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.08);
+}
+
+/* ── Button ────────────────────────────────────────────────────── */
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #C5A059, #a8863d);
+  color: #002147;
+  box-shadow: 0 4px 24px rgba(197, 160, 89, 0.25);
+  transition: box-shadow 0.3s;
+}
+
+.login-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 40px rgba(197, 160, 89, 0.35);
+}
+
+.login-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.login-btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.login-btn:hover:not(:disabled)::after { left: 100%; }
+
+.login-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(0, 33, 71, 0.2);
+  border-top-color: #002147;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* ── Error ─────────────────────────────────────────────────────── */
+.login-error {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: 13px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+/* ── Pending Warning ───────────────────────────────────────────── */
+.pending-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+.pending-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 13, 31, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.pending-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-radius: 28px;
+  padding: 52px 40px 44px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+}
+
+.pending-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: 0 8px 40px rgba(251, 191, 36, 0.25);
+  animation: pulseWarn 2s ease-in-out infinite;
+}
+
+.pending-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.pending-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.pending-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 100px;
+  color: #fbbf24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.pending-badge .dot {
+  width: 8px;
+  height: 8px;
+  background: #fbbf24;
+  border-radius: 50%;
+  animation: pulseWarn 2s ease-in-out infinite;
+}
+
+.pending-back-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.pending-back-btn:hover {
+  border-color: #C5A059;
+  color: #C5A059;
+}
+
+/* ── Rejected Banner ───────────────────────────────────────────── */
+.rejected-overlay .pending-content {
+  border-color: rgba(248, 113, 113, 0.15);
+}
+
+.rejected-icon {
+  background: linear-gradient(135deg, #f87171, #ef4444) !important;
+  box-shadow: 0 8px 40px rgba(239, 68, 68, 0.25) !important;
+  animation: none !important;
+}
+
+.rejected-badge {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+}
+
+.rejected-badge .dot {
+  background: #f87171 !important;
+  animation: none !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.login-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.login-footer a {
+  color: #C5A059;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-footer a:hover { color: #e0c87a; }

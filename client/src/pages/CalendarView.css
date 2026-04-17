@@ -1,0 +1,95 @@
+/* CalendarView.css */
+
+.calendar-page-container {
+  padding-bottom: 60px;
+}
+
+/* React Big Calendar Overrides for AASTMT Theme */
+.rbc-calendar {
+  font-family: "Inter", sans-serif;
+  min-height: 700px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.rbc-header {
+  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
+  border: none !important;
+}
+
+.rbc-day-bg {
+  border-left: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.rbc-day-bg + .rbc-day-bg {
+  border-left: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.rbc-off-range-bg {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.rbc-today {
+  background: rgba(197, 160, 89, 0.05) !important;
+}
+
+.rbc-event {
+  border: none !important;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+}
+
+/* Time Grid Overrides */
+.rbc-time-content {
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.rbc-timeslot-group {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.rbc-time-gutter .rbc-timeslot-group {
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+}
+
+.rbc-day-slot .rbc-time-slot {
+  border-top: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Toolbar Buttons */
+.rbc-toolbar button {
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(255,255,255,0.05) !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  margin-right: 8px;
+  transition: all 0.2s;
+}
+
+.rbc-toolbar button:hover {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+
+.rbc-toolbar button.rbc-active {
+  background: rgba(197, 160, 89, 0.2) !important;
+  color: #C5A059 !important;
+  border-color: rgba(197, 160, 89, 0.4) !important;
+}
